@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "title": "Saga of Seven Suns",
+    "author": "Kevin J. Anderson",
+    "year": 2002,
+    "genre": "Science Fiction",
+    "description": "A space opera series that spans multiple planets and civilizations, exploring themes of politics, war, and the human condition.",
+    "publisher": "Tor Books",
+    "pages": 800,
+    "language": "English",
+    "isbn": "978-0-7653-0500-1",
+    "coverImage": "https://m.media-amazon.com/images/I/713QyeWyFDL._SL1500_.jpg",
+    "filename": "saga_of_seven_suns.pdf"
+  },
+  {
+    "id": 2,
+    "title": "Saga of Honor",
+    "author": "David Weber"
+  },
+  {
+    "id": 4,
+    "title": "Steel Caves",
+    "author": "Isaac Asimov"
+  },
+  {
+    "title": "Edge of Foundation",
+    "author": "Isaac Asimov",
+    "id": 7
+  },
+  {
+    "title": "Зорі над островом Пасхи",
+    "author": "М. І. Кідрук",
+    "id": 3
+  },
+  {
+    "title": "Колонія",
+    "author": "М. І. Кідрук",
+    "id": 8
+  },
+  {
+    "title": "Колонія 2",
+    "author": "М. І. Кідрук",
+    "id": 9
+  },
+  {
+    "title": "Колонія 3",
+    "author": "М. І. Кідрук",
+    "id": 10
+  },
+  {
+    "title": "Колонія 5",
+    "author": "М. І. Кідрук",
+    "id": 11
+  },
+  {
+    "title": "Колонія 6",
+    "author": "М. І. Кідрук",
+    "id": 12
+  },
+  {
+    "id": 14,
+    "title": "Лабораторна робота № 8",
+    "author": "С. О. Семеріков",
+    "genre": "Навчання",
+    "description": "Недосконала робота",
+    "publisher": "КДПУ",
+    "language": "Українська",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/en/4/48/Hidden_Empire_2002_1st_ed.png",
+    "year": 2026,
+    "pages": 16,
+    "filename": "Coursera_T3PV926JW8Z7.pdf",
+    "published": true
+  }
+]

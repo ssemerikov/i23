@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N-грамна модель · Лабораторна №7</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Лабораторна робота №7</p>
+      <h1>N-грамна модель</h1>
+    </header>
+    <section class="model" aria-labelledby="model-title">
+      <div>
+        <h2 id="model-title">Модель</h2>
+        <p id="status" role="status">Виберіть локальний JSON-файл моделі.</p>
+      </div>
+      <label for="model-file" class="file-label">
+        Файл моделі
+        <input type="file" id="model-file" accept=".json,application/json">
+      </label>
+    </section>
+    <fieldset id="settings" disabled>
+      <legend>Параметри</legend>
+      <label for="order">Порядок <select id="order"></select></label>
+      <label for="smoothing">Згладжування k
+        <input id="smoothing" type="number" value="1" min="0" step="any">
+      </label>
+    </fieldset>
+    <div class="panels">
+      <section aria-labelledby="complete-title">
+        <h2 id="complete-title">Автодоповнення</h2>
+        <form id="completion">
+          <fieldset id="completion-fields" disabled>
+            <label for="context">Контекст</label>
+            <textarea id="context" rows="4" placeholder="Введіть початок фрази"></textarea>
+            <div class="action-row">
+              <label for="prefix">Префікс <span>(необов’язково)</span>
+                <input id="prefix" type="text">
+              </label>
+              <button type="submit">Запропонувати</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="completion-status" role="status"></p>
+        <div id="suggestions" aria-label="Підказки"></div>
+      </section>
+      <section aria-labelledby="generate-title">
+        <h2 id="generate-title">Генерація тексту</h2>
+        <form id="generation">
+          <fieldset id="generation-fields" disabled>
+            <label for="seed">Початковий текст</label>
+            <textarea id="seed" rows="4" placeholder="Можна залишити порожнім"></textarea>
+            <div class="action-row">
+              <label for="length">Кількість нових токенів
+                <input id="length" type="number" value="50" min="1" max="10000" required>
+              </label>
+              <button type="submit">Згенерувати</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="generation-status" role="status"></p>
+        <output id="generated" form="generation" hidden></output>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

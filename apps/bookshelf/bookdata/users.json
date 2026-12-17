@@ -1,0 +1,38 @@
+[
+  {
+    "username": "LibraryAdmin",
+    "password": "admin123",
+    "visiblename": "Адміністратор бібліотеки",
+    "role": "admin"
+  },
+  {
+    "username": "semerikov",
+    "password": "password",
+    "visiblename": "Адміністратор бібліотеки 2",
+    "role": "admin"
+  },
+  {
+    "username": "library",
+    "password": "library",
+    "visiblename": "Пересічний бібліотекар",
+    "role": "librarian"
+  },
+  {
+    "username": "student",
+    "password": "student",
+    "visiblename": "Студент",
+    "role": "user"
+  },
+  {
+    "username": "guest",
+    "password": "guest",
+    "visiblename": "Гість",
+    "role": "user"
+  },
+  {
+    "username": "ea",
+    "password": "ea123",
+    "visiblename": "Elizabeth Antonenko",
+    "role": "librarian"
+  }
+]

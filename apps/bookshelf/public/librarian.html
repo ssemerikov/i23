@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бібліотека — Кабінет бібліотекаря</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header id="topbar" class="topbar"></header>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <section id="access-denied" class="panel hidden">
+            <h1>Доступ обмежено</h1>
+            <p class="muted">Ця сторінка доступна лише для бібліотекарів та адміністраторів.</p>
+            <div class="form-actions">
+                <a class="btn-link" href="login.html">Увійти</a>
+                <a class="btn-link btn-secondary" href="index.html">До каталогу</a>
+            </div>
+        </section>
+
+        <main id="librarian-content" class="hidden">
+            <h1>Керування книгами та е-бібліотекою</h1>
+
+            <section class="panel" aria-label="Форма книги">
+                <h2 id="book-form-heading">Додати нову книгу</h2>
+                <form id="book-form" class="form-grid">
+                    <input type="hidden" id="book-id">
+                    <div class="field">
+                        <label for="book-title">Назва *</label>
+                        <input type="text" id="book-title" required placeholder="Saga of Seven Suns">
+                    </div>
+                    <div class="field">
+                        <label for="book-author">Автор *</label>
+                        <input type="text" id="book-author" required placeholder="Kevin J. Anderson">
+                    </div>
+                    <div class="field">
+                        <label for="book-year">Рік видання</label>
+                        <input type="number" id="book-year" min="1" placeholder="2002">
+                    </div>
+                    <div class="field">
+                        <label for="book-genre">Жанр</label>
+                        <input type="text" id="book-genre" placeholder="Science Fiction">
+                    </div>
+                    <div class="field">
+                        <label for="book-publisher">Видавництво</label>
+                        <input type="text" id="book-publisher" placeholder="Tor Books">
+                    </div>
+                    <div class="field">
+                        <label for="book-pages">Кількість сторінок</label>
+                        <input type="number" id="book-pages" min="1" placeholder="800">
+                    </div>
+                    <div class="field">
+                        <label for="book-language">Мова</label>
+                        <input type="text" id="book-language" placeholder="English / Українська">
+                    </div>
+                    <div class="field">
+                        <label for="book-isbn">ISBN</label>
+                        <input type="text" id="book-isbn" placeholder="978-0-7653-0500-1">
+                    </div>
+                    <div class="field span-full">
+                        <label for="book-cover">URL обкладинки (coverImage)</label>
+                        <input type="url" id="book-cover" placeholder="https://example.com/cover.jpg">
+                    </div>
+                    <div class="field span-full">
+                        <label for="book-description">Опис (description)</label>
+                        <textarea id="book-description" placeholder="Анотація книги"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="book-filename">Файл твору з bookfiles/</label>
+                        <select id="book-filename">
+                            <option value="">Без файлу</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="book-file-upload">Або завантажити новий файл</label>
+                        <input type="file" id="book-file-upload" accept=".pdf,.epub,.txt,.fb2,.djvu,.doc,.docx">
+                    </div>
+                    <label class="checkbox-row span-full">
+                        <input type="checkbox" id="book-published" checked>
+                        Опубліковано в каталозі (зніміть позначку, щоб зберегти як чернетку)
+                    </label>
+                    <div class="form-actions span-full">
+                        <button type="submit" id="book-submit-btn">Зберегти книгу</button>
+                        <button type="button" id="book-cancel-btn" class="btn-secondary hidden">Скасувати редагування</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel" aria-label="Управління книгами">
+                <h2>Усі книги та чернетки</h2>
+                <div class="form-grid" style="margin-bottom: 12px;">
+                    <div class="field">
+                        <label for="lib-search-q">Пошук</label>
+                        <input type="search" id="lib-search-q" placeholder="Назва, автор, жанр, ISBN...">
+                    </div>
+                    <div class="field">
+                        <label for="lib-scope">Статус</label>
+                        <select id="lib-scope">
+                            <option value="all">Усі книги та чернетки</option>
+                            <option value="published">Лише опубліковані</option>
+                            <option value="drafts">Лише чернетки</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="lib-books-list" class="cards-list"></div>
+                <nav id="lib-pagination" class="pagination" aria-label="Навігація сторінками"></nav>
+            </section>
+
+            <section class="panel" aria-label="Файли електронної бібліотеки">
+                <h2>Електронна бібліотека (bookdata/bookfiles)</h2>
+                <div class="inline-upload" style="margin-bottom: 12px;">
+                    <input type="file" id="standalone-file-input" accept=".pdf,.epub,.txt,.fb2,.djvu,.doc,.docx">
+                    <button type="button" id="standalone-upload-btn">Завантажити файл</button>
+                </div>
+                <div id="files-list" class="cards-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="librarian.js"></script>
+</body>
+</html>

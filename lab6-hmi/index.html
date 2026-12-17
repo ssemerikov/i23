@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLTK POS-розмітка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Частинномовна розмітка (NLTK)</h1>
+    <p class="subtitle">
+      Введіть англійський текст, щоб визначити частини мови (Penn Treebank теги) для кожного слова.
+    </p>
+
+    <form id="pos-form" class="pos-form">
+      <label for="text-input">Текст для аналізу</label>
+      <textarea
+        id="text-input"
+        name="text"
+        rows="4"
+        placeholder="Наприклад: The quick brown fox jumps over the lazy dog."
+        required
+      ></textarea>
+      <div class="actions">
+        <button type="submit" id="submit-btn">Визначити частини мови</button>
+        <button type="button" id="example-btn" class="secondary">Приклад речення</button>
+      </div>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section id="results" class="results" hidden>
+      <div class="results-header">
+        <h2>Результат розмітки</h2>
+        <span id="token-count" class="token-count"></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Слово / токен</th>
+            <th>Тег NLTK</th>
+            <th>Частина мови</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

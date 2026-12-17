@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бібліотека — Вхід та профіль</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header id="topbar" class="topbar"></header>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <section id="login-panel" class="panel">
+            <h1>Вхід у бібліотеку</h1>
+            <p class="muted">Увійдіть під обліковим записом читача, бібліотекаря чи адміністратора, або перейдіть до гостьового перегляду.</p>
+            <form id="login-form" class="form-grid">
+                <div class="field span-full">
+                    <label for="login-username">Логін</label>
+                    <input type="text" id="login-username" autocomplete="username" required placeholder="Наприклад: student, library, LibraryAdmin">
+                </div>
+                <div class="field span-full">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required placeholder="Пароль">
+                </div>
+                <div class="form-actions span-full">
+                    <button type="submit">Увійти</button>
+                    <a class="btn-link btn-secondary" href="index.html">Переглянути як гість</a>
+                </div>
+            </form>
+        </section>
+
+        <section id="profile-panel" class="panel hidden">
+            <h1>Профіль користувача</h1>
+            <p id="profile-summary"></p>
+
+            <div id="profile-links" class="form-actions" style="margin-bottom: 18px;"></div>
+
+            <form id="password-form" class="form-grid hidden">
+                <h2 class="span-full">Зміна пароля</h2>
+                <div class="field">
+                    <label for="old-password">Поточний пароль</label>
+                    <input type="password" id="old-password" autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                    <label for="new-password">Новий пароль</label>
+                    <input type="password" id="new-password" autocomplete="new-password" minlength="3" required>
+                </div>
+                <div class="form-actions span-full">
+                    <button type="submit">Змінити пароль</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

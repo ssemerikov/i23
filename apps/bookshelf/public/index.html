@@ -3,23 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Бібліотека</title>
+    <title>Бібліотека — Каталог</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>Бібліотека</h1>
-        <!-- Форма додавання книги -->
-        <div class="form-group">
-            <input type="text" id="title" placeholder="Назва книги">
-            <input type="text" id="author" placeholder="Автор">
-            <button onclick="addBook()">Додати книгу</button>
-        </div>
-        <!-- Список книг -->
-        <div id="books-list"></div>
-        <!-- Статус -->
-        <div id="status"></div>
+        <header id="topbar" class="topbar"></header>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <h1>Каталог книжок</h1>
+
+        <section class="panel" aria-label="Пошук та фільтрація">
+            <form id="search-form" class="form-grid">
+                <div class="field span-full">
+                    <label for="search-q">Пошук (назва, автор, опис, видавництво, ISBN)</label>
+                    <input type="search" id="search-q" placeholder="Наприклад: Asimov, Колонія, Science...">
+                </div>
+                <div class="field">
+                    <label for="filter-genre">Жанр</label>
+                    <select id="filter-genre">
+                        <option value="">Усі жанри</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filter-language">Мова</label>
+                    <input type="text" id="filter-language" placeholder="Наприклад: English, Українська">
+                </div>
+                <label class="checkbox-row span-full">
+                    <input type="checkbox" id="filter-has-file">
+                    Лише з електронним файлом (е-бібліотека)
+                </label>
+                <div class="form-actions span-full">
+                    <button type="submit">Знайти</button>
+                    <button type="button" id="reset-filters-btn" class="btn-secondary">Скинути</button>
+                </div>
+            </form>
+        </section>
+
+        <section aria-label="Список опублікованих книг">
+            <div id="books-count" class="muted" style="margin-bottom: 10px;"></div>
+            <div id="books-list" class="cards-list"></div>
+            <nav id="pagination" class="pagination" aria-label="Навігація сторінками"></nav>
+        </section>
+
+        <section id="drafts-section" class="panel hidden" style="margin-top: 22px;" aria-label="Мої незавершені твори">
+            <h2 id="draft-form-heading">Мої незавершені твори (чернетки)</h2>
+            <p class="muted">Збережені тут твори не публікуються в загальному каталозі, доки їх не опублікує бібліотекар або адміністратор.</p>
+
+            <form id="draft-form" class="form-grid">
+                <input type="hidden" id="draft-id">
+                <div class="field">
+                    <label for="draft-title">Назва твору *</label>
+                    <input type="text" id="draft-title" required placeholder="Назва">
+                </div>
+                <div class="field">
+                    <label for="draft-author">Автор *</label>
+                    <input type="text" id="draft-author" required placeholder="Автор">
+                </div>
+                <div class="field">
+                    <label for="draft-genre">Жанр</label>
+                    <input type="text" id="draft-genre" placeholder="Наприклад: Фантастика">
+                </div>
+                <div class="field">
+                    <label for="draft-language">Мова</label>
+                    <input type="text" id="draft-language" placeholder="Українська">
+                </div>
+                <div class="field span-full">
+                    <label for="draft-description">Опис / нотатки</label>
+                    <textarea id="draft-description" placeholder="Короткий опис незавершеного твору"></textarea>
+                </div>
+                <div class="field">
+                    <label for="draft-filename">Прикріплений файл із бібліотеки</label>
+                    <select id="draft-filename">
+                        <option value="">Без файлу</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="draft-upload">Або завантажити новий файл</label>
+                    <input type="file" id="draft-upload" accept=".pdf,.epub,.txt,.fb2,.djvu,.doc,.docx">
+                </div>
+                <div class="form-actions span-full">
+                    <button type="submit" id="draft-submit-btn">Зберегти чернетку</button>
+                    <button type="button" id="draft-cancel-btn" class="btn-secondary hidden">Скасувати редагування</button>
+                </div>
+            </form>
+
+            <h3 style="margin: 18px 0 10px; font-size: 1rem;">Список чернеток</h3>
+            <div id="drafts-list" class="cards-list"></div>
+        </section>
     </div>
+
+    <script src="common.js"></script>
     <script src="app.js"></script>
-    </body>
+</body>
 </html>

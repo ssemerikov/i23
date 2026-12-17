@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бібліотека — Адміністрування</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header id="topbar" class="topbar"></header>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <section id="access-denied" class="panel hidden">
+            <h1>Доступ обмежено</h1>
+            <p class="muted">Ця сторінка доступна лише для адміністраторів.</p>
+            <div class="form-actions">
+                <a class="btn-link" href="login.html">Увійти</a>
+                <a class="btn-link btn-secondary" href="index.html">До каталогу</a>
+            </div>
+        </section>
+
+        <main id="admin-content" class="hidden">
+            <h1>Управління користувачами</h1>
+
+            <section class="panel" aria-label="Форма користувача">
+                <h2 id="user-form-heading">Додати користувача</h2>
+                <form id="user-form" class="form-grid">
+                    <input type="hidden" id="edit-username">
+                    <div class="field">
+                        <label for="user-username">Логін *</label>
+                        <input type="text" id="user-username" required placeholder="Наприклад: reader1">
+                    </div>
+                    <div class="field">
+                        <label for="user-visiblename">Відображуване ім'я *</label>
+                        <input type="text" id="user-visiblename" required placeholder="Іван Петренко">
+                    </div>
+                    <div class="field">
+                        <label for="user-role">Роль *</label>
+                        <select id="user-role" required>
+                            <option value="user">Користувач (user)</option>
+                            <option value="librarian">Бібліотекар (librarian)</option>
+                            <option value="admin">Адміністратор (admin)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="user-password" id="user-password-label">Пароль *</label>
+                        <input type="password" id="user-password" required placeholder="Пароль">
+                    </div>
+                    <div class="form-actions span-full">
+                        <button type="submit" id="user-submit-btn">Додати користувача</button>
+                        <button type="button" id="user-cancel-btn" class="btn-secondary hidden">Скасувати редагування</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel" aria-label="Список користувачів">
+                <h2>Зареєстровані користувачі</h2>
+                <div id="users-list" class="cards-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
